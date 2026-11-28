@@ -1,0 +1,18 @@
+--- normal-and-dev.txt
++++ normal.txt
+@@ -1,15 +1,13 @@
+ blake2 v0.11.0-rc.6
+ bwst v0.1.0 (https://github.com/carloskiki/bwst.git?tag=v0.1.8#46933e09)
+-cryptoxide v0.5.3
+ curve25519-dalek v5.0.0
+ digest v0.11.3
+ ed25519 v3.0.0
+-ed25519-bip32 v0.4.2
+ ed25519-dalek v3.0.0
+ hmac v0.13.0
+ k256 v0.14.0
+ pbkdf2 v0.13.0
+ ripemd v0.2.0
+ sha2 v0.11.0
+ sha3 v0.12.0
+ signature v3.0.0
