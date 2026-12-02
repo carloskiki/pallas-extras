@@ -1,55 +1,24 @@
 use bip32::{ExtendedSecretKey, HardIndex, SoftIndex};
 use criterion::{Criterion, criterion_group, criterion_main};
-use ed25519_bip32::XPrv;
 use rand::random;
 use std::hint::black_box;
 
 pub fn private_derive(c: &mut Criterion) {
-    let mut group = c.benchmark_group("Private Key Derivation");
-    let master: [u8; 32] = random();
-    let cc: [u8; 32] = random();
-    let ours = ExtendedSecretKey::from_nonextended(master, cc);
-    let baseline = XPrv::from_nonextended_force(&master, &cc);
-
-    group.bench_function("ours", |b| {
-        b.iter_with_setup(random, |i: u32| {
-            black_box(ours.derive_child(HardIndex::new(i)));
-        })
-    });
-    group.bench_function("baseline", |b| {
-        b.iter_with_setup(random, |i: u32| {
-            black_box(baseline.derive(ed25519_bip32::DerivationScheme::V2, i | 0x80000000));
+    let root = ExtendedSecretKey::from_nonextended(random(), random());
+    c.bench_function("Private Key Derivation", |b| {
+        b.iter_with_setup(random, |index: u32| {
+            black_box(root.derive_child(HardIndex::new(index)));
         })
     });
 }
 
 pub fn public_derive(c: &mut Criterion) {
-    let mut group = c.benchmark_group("Public Key Derivation");
-    let master: [u8; 32] = random();
-    let cc: [u8; 32] = random();
-    let ours = ExtendedSecretKey::from_nonextended(master, cc);
-    let baseline = XPrv::from_nonextended_force(&master, &cc);
-    let ours = ours.verifying_key();
-    let baseline = baseline.public();
-
-    group.bench_function("ours", |b| {
+    let root = ExtendedSecretKey::from_nonextended(random(), random()).verifying_key();
+    c.bench_function("Public Key Derivation", |b| {
         b.iter_with_setup(
             || random::<u32>() >> 1,
-            |i: u32| {
-                let _ = black_box(ours.derive_child(SoftIndex::new(i)));
-            },
-        )
-    });
-
-    group.bench_function("baseline", |b| {
-        b.iter_with_setup(
-            || random::<u32>() >> 1,
-            |i: u32| {
-                black_box(
-                    baseline
-                        .derive(ed25519_bip32::DerivationScheme::V2, i)
-                        .unwrap(),
-                );
+            |index| {
+                let _ = black_box(root.derive_child(SoftIndex::new(index)));
             },
         )
     });

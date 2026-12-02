@@ -1,4 +1,5 @@
 [package]
+license.workspace = true
 edition = "2024"
 name = "bip32"
 version = "0.1.0"
@@ -8,14 +9,13 @@ zerocopy = { workspace = true, features = ["derive"] }
 
 curve25519-dalek = { workspace = true }
 digest = { workspace = true }
-hmac = "0.13.0-rc.5"
-pbkdf2 = "0.13.0-rc.9"
+hmac = { workspace = true }
+pbkdf2 = { workspace = true }
 sha2 = { workspace = true }
 
 [dev-dependencies]
 criterion = "0.8"
 curve25519-dalek = { workspace = true }
-ed25519-bip32 = "0.4"
 rand = { workspace = true }
 
 [[bench]]

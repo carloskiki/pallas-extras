@@ -1,0 +1,54 @@
+warning[source-not-allowed]: detected 'git' source not explicitly allowed
+   ┌─ ./Cargo.lock:21:12
+   │
+21 │ bwst 0.1.0 git+https://github.com/carloskiki/bwst.git?tag=v0.1.8
+   │            ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ source
+
+warning[source-not-allowed]: detected 'git' source not explicitly allowed
+    ┌─ ./Cargo.lock:112:15
+    │
+112 │ mitsein 0.9.0 git+https://github.com/carloskiki/mitsein?branch=unsized-clone
+    │               ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ source
+
+warning[no-license-field]: license expression was not specified in manifest for crate 'bwst = 0.1.0'
+
+warning[parse-error]: error parsing SPDX license expression
+   ┌─ <cargo-home>/registry/src/index.crates.io-1949cf8c6b5b557f/gmp-mpfr-sys-1.7.1/Cargo.toml:39:12
+   │
+39 │ license = "LGPL-3.0+"
+   │            ──────── a deprecated license identifier was used
+
+warning[parse-error]: error parsing SPDX license expression
+   ┌─ <cargo-home>/registry/src/index.crates.io-1949cf8c6b5b557f/rug-1.30.0/Cargo.toml:38:12
+   │
+38 │ license = "LGPL-3.0+"
+   │            ──────── a deprecated license identifier was used
+
+warning[duplicate]: found 2 duplicate entries for crate 'cpufeatures'
+   ┌─ ./Cargo.lock:41:1
+   │
+41 │ ╭ cpufeatures 0.2.17 registry+https://github.com/rust-lang/crates.io-index
+42 │ │ cpufeatures 0.3.0 registry+https://github.com/rust-lang/crates.io-index
+   │ ╰───────────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'shlex'
+    ┌─ ./Cargo.lock:167:1
+    │
+167 │ ╭ shlex 1.3.0 registry+https://github.com/rust-lang/crates.io-index
+168 │ │ shlex 2.0.1 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰─────────────────────────────────────────────────────────────────┘ lock entries
+
+warning[duplicate]: found 2 duplicate entries for crate 'syn'
+    ┌─ ./Cargo.lock:179:1
+    │
+179 │ ╭ syn 2.0.119 registry+https://github.com/rust-lang/crates.io-index
+180 │ │ syn 3.0.3 registry+https://github.com/rust-lang/crates.io-index
+    │ ╰───────────────────────────────────────────────────────────────┘ lock entries
+
+warning[yanked]: detected yanked crate (try `cargo update -p wnaf`)
+    ┌─ ./Cargo.lock:228:1
+    │
+228 │ wnaf 0.14.0 registry+https://github.com/rust-lang/crates.io-index
+    │ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ yanked version
+
+advisories ok, bans ok, licenses ok, sources ok

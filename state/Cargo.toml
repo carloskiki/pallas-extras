@@ -1,4 +1,5 @@
 [package]
+license = "MIT"
 edition = "2024"
 name = "state"
 version = "0.1.0"

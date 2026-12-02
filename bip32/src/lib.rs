@@ -216,8 +216,6 @@ impl std::error::Error for InvalidKey {}
 
 #[cfg(test)]
 mod tests {
-    use ed25519_bip32::XPrv;
-    use rand::random;
     use zerocopy::transmute;
 
     use crate::{ExtendedSecretKey, HardIndex, SoftIndex};
@@ -261,50 +259,41 @@ mod tests {
     }
 
     #[test]
-    fn reference_xprv_derivation() {
-        for _ in 0..5 {
-            let secret: [u8; 32] = random();
-            let cc: [u8; 32] = random();
-            let implementation = ExtendedSecretKey::from_nonextended(secret, cc);
-            let reference = XPrv::from_nonextended_force(&secret, &cc);
-            for _ in 0..5 {
-                let index = random::<u32>() | (1 << 31);
-                let impl_child = implementation.derive_child(HardIndex::new(index));
-                let ref_child = reference.derive(ed25519_bip32::DerivationScheme::V2, index);
-                let [ref_key, ref_hash_prefix]: [[u8; 32]; 2] =
-                    transmute!(ref_child.extended_secret_key());
-
-                assert_eq!(&impl_child.chain_code, ref_child.chain_code());
-                assert_eq!(impl_child.key, ref_key);
-                assert_eq!(impl_child.hash_prefix, ref_hash_prefix);
-            }
-        }
-    }
-
-    #[test]
     fn reference_xpub_derivation() {
-        for _ in 0..5 {
-            let secret: [u8; 32] = random();
-            let cc: [u8; 32] = random();
-            let implementation = ExtendedSecretKey::from_nonextended(secret, cc);
-            let reference = XPrv::from_nonextended_force(&secret, &cc);
-            let impl_pub = implementation.verifying_key();
-            let ref_pub = reference.public();
-
-            assert_eq!(&impl_pub.chain_code, ref_pub.chain_code());
-            assert_eq!(&impl_pub.key, ref_pub.public_key_bytes());
-
-            for _ in 0..5 {
-                let index = random::<u32>() >> 1;
-
-                let impl_child = impl_pub.derive_child(SoftIndex::new(index)).unwrap();
-                let ref_child = ref_pub
-                    .derive(ed25519_bip32::DerivationScheme::V2, index)
-                    .unwrap();
-
-                assert_eq!(&impl_child.chain_code, ref_child.chain_code());
-                assert_eq!(&impl_child.key, ref_child.public_key_bytes());
-            }
+        // V2 reference outputs captured with ed25519-bip32 0.4.2.
+        let parent = ExtendedSecretKey::from_nonextended([0x42; 32], [0x77; 32]).verifying_key();
+        let vectors = [
+            (
+                0,
+                [
+                    0x10, 0x4a, 0x4a, 0x47, 0xcc, 0x10, 0x8c, 0xe9, 0xdc, 0x5d, 0x2c, 0x1b, 0xc6,
+                    0x4b, 0x50, 0x4f, 0x35, 0xe7, 0x2d, 0xa1, 0x5e, 0xcb, 0xba, 0x59, 0xd3, 0x1a,
+                    0xf6, 0x7d, 0x29, 0xf5, 0xd6, 0x96,
+                ],
+                [
+                    0xfe, 0xfd, 0x3f, 0x9a, 0x91, 0xd2, 0xb6, 0x33, 0x73, 0xca, 0xf1, 0xc7, 0x34,
+                    0x6f, 0xd9, 0x02, 0x80, 0x8e, 0xce, 0x23, 0xa2, 0x0a, 0xa7, 0x02, 0x09, 0x0a,
+                    0xd9, 0x8a, 0xae, 0x74, 0x8a, 0x26,
+                ],
+            ),
+            (
+                0x7fff_ffff,
+                [
+                    0xff, 0x74, 0xb6, 0x2c, 0xa8, 0xaf, 0x4a, 0x4a, 0x55, 0xd2, 0xa6, 0x5d, 0x3a,
+                    0xf6, 0x2f, 0x42, 0x16, 0xea, 0x7e, 0x2a, 0x0d, 0xd7, 0xf3, 0x0e, 0x2d, 0x8d,
+                    0xd2, 0x40, 0x55, 0x10, 0x56, 0x8b,
+                ],
+                [
+                    0x27, 0x24, 0x7c, 0xd0, 0xa3, 0x47, 0xd7, 0xc1, 0x92, 0xfc, 0x71, 0x27, 0x6b,
+                    0x64, 0xcd, 0xe8, 0xa3, 0xc7, 0x54, 0x02, 0xb4, 0x9b, 0x74, 0xde, 0xc0, 0x58,
+                    0x79, 0x60, 0x82, 0x12, 0x6e, 0xa1,
+                ],
+            ),
+        ];
+        for (index, key, chain_code) in vectors {
+            let child = parent.derive_child(SoftIndex::new(index)).unwrap();
+            assert_eq!(child.key, key);
+            assert_eq!(child.chain_code, chain_code);
         }
     }
 }

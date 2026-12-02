@@ -266,7 +266,8 @@ fn parse_hash(value: &str) -> Result<[u8; 32], Box<dyn Error>> {
         return Err("the start-point hash must contain exactly 64 hexadecimal characters".into());
     }
     let mut hash = [0; 32];
-    for (output, pair) in hash.iter_mut().zip(value.as_bytes().chunks_exact(2)) {
+    let (pairs, _) = value.as_bytes().as_chunks::<2>();
+    for (output, pair) in hash.iter_mut().zip(pairs) {
         let high = (pair[0] as char)
             .to_digit(16)
             .ok_or("the start-point hash is not hexadecimal")?;

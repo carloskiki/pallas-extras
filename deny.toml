@@ -1,0 +1,14 @@
+[licenses]
+include-dev = true
+allow = [
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "ISC",
+    "MIT",
+    "Unicode-3.0",
+]
+# These two crates supply the GMP-backed arithmetic used by Plutus.
+exceptions = [
+    { crate = "gmp-mpfr-sys@1.7.1", allow = ["LGPL-3.0-or-later"] },
+    { crate = "rug@1.30.0", allow = ["LGPL-3.0-or-later"] },
+]
